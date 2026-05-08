@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Treino 30 Dias">
+<meta name="theme-color" content="#D85A30">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="application-name" content="Treino 30 Dias">
+<meta name="description" content="Seu desafio de treino de 28 dias em casa">
+<link rel="manifest" href="#" id="manifest-link">
+<title>Treino 30 Dias 🔥</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+:root {
+  --coral: #D85A30;
+  --coral-light: #FAECE7;
+  --coral-mid: #F0997B;
+  --green: #1D9E75;
+  --green-light: #E1F5EE;
+  --blue: #185FA5;
+  --blue-light: #E6F1FB;
+  --amber: #BA7517;
+  --amber-light: #FAEEDA;
+  --pink: #993556;
+  --pink-light: #FBEAF0;
+  --gray: #888780;
+  --gray-light: #F1EFE8;
+  --text: #1a1a18;
+  --text2: #5a5955;
+  --text3: #9a9894;
+  --bg: #fff7f4;
+  --surface: #ffffff;
+  --border: rgba(0,0,0,0.08);
+  --radius: 16px;
+  --radius-sm: 10px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html { font-size: 16px; }
+body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; max-width: 480px; margin: 0 auto; }
+
+/* INSTALL BANNER */
+#install-banner {
+  display: none;
+  position: fixed;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 32px);
+  max-width: 448px;
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+  padding: 14px 16px;
+  z-index: 200;
+  border: 1px solid var(--border);
+  align-items: center;
+  gap: 12px;
+}
+#install-banner.show { display: flex; }
+.install-icon { font-size: 28px; flex-shrink: 0; }
+.install-text { flex: 1; min-width: 0; }
+.install-text strong { font-size: 14px; display: block; color: var(--text); }
+.install-text span { font-size: 12px; color: var(--text2); }
+.install-btn {
+  background: var(--coral);
+  color: #fff;
+  border: none;
+  border-radius: 20px;
+  padding: 8px 16px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.install-btn:active { transform: scale(0.96); }
+.install-close {
+  background: none;
+  border: none;
+  font-size: 18px;
+  color: var(--text3);
+  cursor: pointer;
+  padding: 4px;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+/* IOS INSTALL HINT */
+#ios-hint {
+  display: none;
+  position: fixed;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 32px);
+  max-width: 448px;
+  background: #1a1a18;
+  color: #fff;
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  z-index: 200;
+  font-size: 13px;
+  line-height: 1.6;
+  text-align: center;
+}
+#ios-hint.show { display: block; }
+#ios-hint strong { display: block; margin-bottom: 4px; font-size: 14px; }
+#ios-hint .arrow-down {
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0; height: 0;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-top: 10px solid #1a1a18;
+}
+#ios-hint-close {
+  margin-top: 10px;
+  background: rgba(255,255,255,0.15);
+  border: none;
+  border-radius: 20px;
+  color: #fff;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  padding: 6px 16px;
+  cursor: pointer;
+}
+
+/* NAV BOTTOM */
+.bottom-nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; background: var(--surface); border-top: 1px solid var(--border); display: flex; z-index: 100; padding-bottom: env(safe-area-inset-bottom); }
+.nav-item { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 10px 0 6px; font-size: 10px; color: var(--text3); cursor: pointer; gap: 3px; border: none; background: none; font-family: 'DM Sans', sans-serif; }
+.nav-item.active { color: var(--coral); }
+.nav-icon { font-size: 22px; line-height: 1; }
+.nav-item.active .nav-icon { transform: scale(1.1); }
+
+/* PAGES */
+.page { display: none; padding: 0 0 90px; min-height: 100vh; }
+.page.active { display: block; }
+
+/* HEADER */
+.page-header { padding: 20px 20px 12px; position: sticky; top: 0; background: var(--bg); z-index: 10; }
+.page-header h1 { font-family: 'DM Serif Display', serif; font-size: 26px; color: var(--text); line-height: 1.1; }
+.page-header p { font-size: 13px; color: var(--text2); margin-top: 4px; }
+
+/* HOME PAGE */
+.hero-card { margin: 0 16px 20px; background: var(--coral); border-radius: var(--radius); padding: 20px; color: #fff; position: relative; overflow: hidden; }
+.hero-card::before { content: ''; position: absolute; right: -20px; top: -20px; width: 120px; height: 120px; background: rgba(255,255,255,0.08); border-radius: 50%; }
+.hero-card::after { content: ''; position: absolute; right: 20px; bottom: -30px; width: 80px; height: 80px; background: rgba(255,255,255,0.06); border-radius: 50%; }
+.hero-label { font-size: 11px; letter-spacing: 1px; text-transform: uppercase; opacity: 0.8; margin-bottom: 6px; }
+.hero-day { font-family: 'DM Serif Display', serif; font-size: 42px; line-height: 1; margin-bottom: 2px; }
+.hero-title { font-size: 15px; font-weight: 500; opacity: 0.95; margin-bottom: 14px; }
+.hero-btn { background: rgba(255,255,255,0.2); border: 1.5px solid rgba(255,255,255,0.5); color: #fff; font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500; padding: 10px 20px; border-radius: 30px; cursor: pointer; }
+.hero-btn:active { transform: scale(0.97); }
+.progress-section { margin: 0 16px 20px; }
+.progress-label { display: flex; justify-content: space-between; font-size: 13px; color: var(--text2); margin-bottom: 8px; }
+.progress-track { height: 6px; background: var(--coral-light); border-radius: 6px; overflow: hidden; }
+.progress-fill { height: 100%; background: var(--coral); border-radius: 6px; transition: width 0.5s ease; }
+.stats-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin: 0 16px 24px; }
+.stat-card { background: var(--surface); border-radius: var(--radius-sm); padding: 14px 10px; text-align: center; border: 1px solid var(--border); }
+.stat-num { font-family: 'DM Serif Display', serif; font-size: 28px; color: var(--coral); line-height: 1; }
+.stat-label { font-size: 11px; color: var(--text3); margin-top: 2px; }
+.section-title { font-size: 13px; font-weight: 600; color: var(--text2); letter-spacing: 0.5px; text-transform: uppercase; margin: 0 16px 10px; }
+.week-scroll { display: flex; gap: 10px; padding: 0 16px 4px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.week-scroll::-webkit-scrollbar { display: none; }
+.week-pill { flex-shrink: 0; padding: 10px 18px; border-radius: 30px; font-size: 13px; font-weight: 500; cursor: pointer; border: 1.5px solid var(--border); background: var(--surface); color: var(--text2); white-space: nowrap; }
+.week-pill.active { background: var(--coral); border-color: var(--coral); color: #fff; }
+.week-pill.done { background: var(--green-light); border-color: var(--green); color: var(--green); }
+
+/* CRONOGRAMA PAGE */
+.days-list { padding: 0 16px; display: flex; flex-direction: column; gap: 10px; }
+.day-row { background: var(--surface); border-radius: var(--radius); border: 1px solid var(--border); overflow: hidden; }
+.day-row.completed { border-color: var(--green); }
+.day-row.today { border-color: var(--coral); border-width: 2px; }
+.day-top { display: flex; align-items: center; gap: 12px; padding: 14px 16px; cursor: pointer; }
+.day-num-badge { width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; flex-shrink: 0; }
+.day-info { flex: 1; min-width: 0; }
+.day-weekday { font-size: 11px; color: var(--text3); }
+.day-name { font-size: 15px; font-weight: 500; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.day-right { display: flex; align-items: center; gap: 8px; }
+.check-circle { width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; font-size: 14px; transition: all 0.2s; }
+.check-circle.done { background: var(--green); border-color: var(--green); }
+.chevron { font-size: 18px; color: var(--text3); transition: transform 0.2s; flex-shrink: 0; }
+.chevron.open { transform: rotate(180deg); }
+.day-body { display: none; padding: 0 16px 16px; border-top: 1px solid var(--border); }
+.day-body.open { display: block; }
+.day-focus-text { font-size: 13px; color: var(--text2); line-height: 1.6; margin: 12px 0; }
+.video-card { display: flex; align-items: center; gap: 12px; background: var(--bg); border-radius: var(--radius-sm); padding: 12px; text-decoration: none; margin-top: 6px; border: 1px solid var(--border); }
+.video-card:active { transform: scale(0.98); }
+.video-icon { width: 42px; height: 42px; border-radius: 8px; background: var(--coral-light); display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+.video-text { flex: 1; min-width: 0; }
+.video-channel { font-size: 11px; color: var(--text3); }
+.video-title { font-size: 13px; font-weight: 500; color: var(--text); line-height: 1.3; }
+.video-dur { font-size: 11px; color: var(--coral); font-weight: 500; white-space: nowrap; }
+.rest-box { background: var(--gray-light); border-radius: var(--radius-sm); padding: 14px; text-align: center; font-size: 14px; color: var(--text2); margin-top: 10px; }
+.done-btn { width: 100%; margin-top: 14px; padding: 13px; border-radius: 30px; border: none; font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 500; cursor: pointer; transition: all 0.15s; }
+.done-btn.mark { background: var(--coral); color: #fff; }
+.done-btn.unmark { background: var(--green-light); color: var(--green); border: 1.5px solid var(--green); }
+.done-btn:active { transform: scale(0.97); }
+
+/* CHECKLIST PAGE */
+.check-section { margin: 0 16px 24px; }
+.check-section-title { font-size: 12px; font-weight: 600; color: var(--text3); letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 10px; }
+.check-list { display: flex; flex-direction: column; gap: 8px; }
+.chk-row { display: flex; align-items: center; gap: 12px; background: var(--surface); border-radius: var(--radius-sm); padding: 14px; border: 1px solid var(--border); cursor: pointer; }
+.chk-row.done { border-color: var(--green); background: var(--green-light); }
+.chk-box { width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 12px; }
+.chk-row.done .chk-box { background: var(--green); border-color: var(--green); color: #fff; }
+.chk-text { flex: 1; font-size: 14px; color: var(--text); }
+.chk-row.done .chk-text { color: var(--text2); text-decoration: line-through; }
+.measure-card { margin: 0 16px 20px; background: var(--surface); border-radius: var(--radius); padding: 16px; border: 1px solid var(--border); }
+.measure-title { font-size: 14px; font-weight: 500; margin-bottom: 12px; }
+.measure-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.measure-label { font-size: 13px; color: var(--text2); width: 80px; flex-shrink: 0; }
+.measure-input { flex: 1; padding: 10px 12px; border: 1.5px solid var(--border); border-radius: var(--radius-sm); font-family: 'DM Sans', sans-serif; font-size: 14px; color: var(--text); background: var(--bg); }
+.measure-input:focus { outline: none; border-color: var(--coral); }
+.measure-unit { font-size: 13px; color: var(--text3); width: 24px; }
+.save-btn { width: 100%; padding: 12px; background: var(--coral); color: #fff; border: none; border-radius: 30px; font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500; cursor: pointer; margin-top: 4px; }
+.save-btn:active { transform: scale(0.97); }
+.diff-badge { font-size: 12px; padding: 3px 10px; border-radius: 20px; font-weight: 500; }
+.diff-badge.better { background: var(--green-light); color: var(--green); }
+.diff-badge.same { background: var(--gray-light); color: var(--gray); }
+
+/* DICAS PAGE */
+.tips-list { padding: 0 16px; display: flex; flex-direction: column; gap: 10px; }
+.tip-card { background: var(--surface); border-radius: var(--radius); padding: 16px; border: 1px solid var(--border); }
+.tip-emoji { font-size: 24px; margin-bottom: 8px; }
+.tip-title { font-size: 15px; font-weight: 500; margin-bottom: 6px; }
+.tip-desc { font-size: 13px; color: var(--text2); line-height: 1.6; }
+.motivation-card { margin: 0 16px 20px; background: var(--coral); border-radius: var(--radius); padding: 20px; color: #fff; }
+.motivation-card p { font-size: 15px; line-height: 1.7; opacity: 0.95; }
+.motivation-card strong { font-weight: 600; opacity: 1; }
+
+/* WEEK SELECTOR */
+.week-header-sticky { position: sticky; top: 68px; background: var(--bg); z-index: 9; padding: 8px 0 12px; }
+
+/* TOAST */
+.toast { position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%) translateY(20px); background: #1a1a18; color: #fff; padding: 10px 20px; border-radius: 30px; font-size: 13px; font-weight: 500; opacity: 0; transition: all 0.3s; pointer-events: none; z-index: 999; white-space: nowrap; }
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* WEEK BADGE */
+.week-badge { display: inline-block; font-size: 11px; padding: 3px 10px; border-radius: 20px; font-weight: 500; margin-bottom: 12px; }
+
+/* OFFLINE INDICATOR */
+#offline-bar { display: none; background: #888; color: #fff; text-align: center; font-size: 12px; padding: 6px; position: fixed; top: 0; left: 0; right: 0; z-index: 300; }
+#offline-bar.show { display: block; }
+body.offline-mode { padding-top: 28px; }
+</style>
+</head>
+<body>
+
+<div id="offline-bar">📵 Sem internet — o app continua funcionando normalmente</div>
+
+<!-- INSTALL BANNER (Android / Chrome) -->
+<div id="install-banner">
+  <div class="install-icon">🏋️</div>
+  <div class="install-text">
+    <strong>Adicionar à tela inicial</strong>
+    <span>Use como app, sem abrir o navegador</span>
+  </div>
+  <button class="install-btn" id="install-btn">Instalar</button>
+  <button class="install-close" id="install-close">✕</button>
+</div>
+
+<!-- IOS HINT -->
+<div id="ios-hint" style="position:relative">
+  <strong>Adicionar à tela inicial no iPhone</strong>
+  Toque em <strong>Compartilhar</strong> (□↑) no Safari → depois em <strong>"Adicionar à Tela de Início"</strong>
+  <br><br>
+  <button id="ios-hint-close">Entendi!</button>
+  <div class="arrow-down"></div>
+</div>
+
+<div id="pg-home" class="page active">
+  <div class="page-header">
+    <h1>Oi, guerreira! 🌸</h1>
+    <p id="home-date">Hoje é um ótimo dia pra treinar</p>
+  </div>
+  <div class="hero-card" id="hero-card">
+    <div class="hero-label">PRÓXIMO TREINO</div>
+    <div class="hero-day" id="hero-day">Dia 1</div>
+    <div class="hero-title" id="hero-title">Cardio suave + ativação</div>
+    <button class="hero-btn" id="hero-btn" onclick="goToNextDay()">Ver treino ▶</button>
+  </div>
+  <div class="progress-section">
+    <div class="progress-label">
+      <span>Progresso do desafio</span>
+      <span id="prog-text">0 de 28 dias</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>
+  </div>
+  <div class="stats-row">
+    <div class="stat-card"><div class="stat-num" id="stat-done">0</div><div class="stat-label">concluídos</div></div>
+    <div class="stat-card"><div class="stat-num" id="stat-streak">0</div><div class="stat-label">sequência</div></div>
+    <div class="stat-card"><div class="stat-num" id="stat-left">28</div><div class="stat-label">restantes</div></div>
+  </div>
+  <div class="section-title">Semanas</div>
+  <div class="week-scroll" id="week-pills"></div>
+</div>
+
+<div id="pg-cronograma" class="page">
+  <div class="page-header">
+    <h1>Cronograma</h1>
+    <p>Toque em qualquer dia para abrir o treino</p>
+  </div>
+  <div class="week-header-sticky">
+    <div class="week-scroll" id="week-pills-2"></div>
+  </div>
+  <div class="days-list" id="days-list"></div>
+</div>
+
+<div id="pg-checklist" class="page">
+  <div class="page-header">
+    <h1>Evolução</h1>
+    <p>Registre suas medidas e conquistas</p>
+  </div>
+  <div class="measure-card">
+    <div class="measure-title">📏 Minhas medidas</div>
+    <div class="measure-row">
+      <div class="measure-label">Cintura (início)</div>
+      <input class="measure-input" id="cin-start" type="number" placeholder="ex: 82" inputmode="decimal">
+      <div class="measure-unit">cm</div>
+    </div>
+    <div class="measure-row">
+      <div class="measure-label">Cintura (agora)</div>
+      <input class="measure-input" id="cin-now" type="number" placeholder="ex: 78" inputmode="decimal">
+      <div class="measure-unit">cm</div>
+      <span id="cin-diff"></span>
+    </div>
+    <div class="measure-row">
+      <div class="measure-label">Quadril (início)</div>
+      <input class="measure-input" id="quad-start" type="number" placeholder="ex: 100" inputmode="decimal">
+      <div class="measure-unit">cm</div>
+    </div>
+    <div class="measure-row">
+      <div class="measure-label">Quadril (agora)</div>
+      <input class="measure-input" id="quad-now" type="number" placeholder="ex: 97" inputmode="decimal">
+      <div class="measure-unit">cm</div>
+    </div>
+    <button class="save-btn" onclick="saveMeasures()">Salvar medidas</button>
+  </div>
+  <div class="check-section">
+    <div class="check-section-title">Conquistas do desafio</div>
+    <div class="check-list" id="checklist-items"></div>
+  </div>
+</div>
+
+<div id="pg-dicas" class="page">
+  <div class="page-header">
+    <h1>Dicas</h1>
+    <p>Para chegar até o dia 30 com energia</p>
+  </div>
+  <div class="motivation-card">
+    <p>Você não precisa ser atleta pra começar.<br>Você só precisa <strong>começar.</strong><br><br>Cada treino feito é uma promessa cumprida com você mesma. 💛</p>
+  </div>
+  <div class="tips-list">
+    <div class="tip-card"><div class="tip-emoji">📸</div><div class="tip-title">Tire fotos agora</div><div class="tip-desc">Foto de frente, lado e costas no dia 1, 15 e 30. A balança mente — as fotos não. Em 30 dias você vai se surpreender.</div></div>
+    <div class="tip-card"><div class="tip-emoji">📏</div><div class="tip-title">Meça a cintura toda semana</div><div class="tip-desc">Em jejum, toda semana no mesmo horário. Registre na aba Evolução. Cada centímetro a menos é vitória real.</div></div>
+    <div class="tip-card"><div class="tip-emoji">💧</div><div class="tip-title">Beba 2–3 litros de água</div><div class="tip-desc">Água reduz inchaço, melhora a queima de gordura e afina a cintura. Um copo antes de cada refeição já ajuda muito.</div></div>
+    <div class="tip-card"><div class="tip-emoji">🌙</div><div class="tip-title">Durma bem — é parte do treino</div><div class="tip-desc">Sem sono de qualidade, o corpo não emagrece. 7–8h de sono = mais resultado. Não negocie seu descanso.</div></div>
+    <div class="tip-card"><div class="tip-emoji">🍽️</div><div class="tip-title">Alimentação simples</div><div class="tip-desc">Sem dieta extrema. Menos ultra-processado, mais comida de verdade. Proteína em cada refeição ajuda a manter o músculo e matar a fome.</div></div>
+    <div class="tip-card"><div class="tip-emoji">🔁</div><div class="tip-title">Faltou um dia? Tudo bem!</div><div class="tip-desc">Não precisa compensar com dobrado. Só retome no dia seguinte. Constância ao longo do mês vale muito mais que perfeição em um dia.</div></div>
+    <div class="tip-card"><div class="tip-emoji">💪</div><div class="tip-title">Sente que ficou fácil?</div><div class="tip-desc">Ótimo sinal! Adicione uma caneleira de 0,5 kg ou 1 kg nos treinos de pernas. Você já está mais forte.</div></div>
+    <div class="tip-card"><div class="tip-emoji">🎯</div><div class="tip-title">Foco no processo, não na balança</div><div class="tip-desc">Nos primeiros dias a balança pode até subir — você está ganhando músculo. Confie no processo e nas medidas. O resultado vem.</div></div>
+  </div>
+  <div style="height: 20px;"></div>
+</div>
+
+<nav class="bottom-nav">
+  <button class="nav-item active" onclick="goPage('home',this)">
+    <span class="nav-icon">🏠</span><span>Início</span>
+  </button>
+  <button class="nav-item" onclick="goPage('cronograma',this)">
+    <span class="nav-icon">📅</span><span>Treinos</span>
+  </button>
+  <button class="nav-item" onclick="goPage('checklist',this)">
+    <span class="nav-icon">📏</span><span>Evolução</span>
+  </button>
+  <button class="nav-item" onclick="goPage('dicas',this)">
+    <span class="nav-icon">💡</span><span>Dicas</span>
+  </button>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ── PWA MANIFEST (embutido no HTML para funcionar sem servidor) ──────────────
+const MANIFEST = {
+  name: "Treino 30 Dias 🔥",
+  short_name: "Treino 30D",
+  description: "Seu desafio de treino de 28 dias em casa",
+  start_url: ".",
+  display: "standalone",
+  background_color: "#fff7f4",
+  theme_color: "#D85A30",
+  orientation: "portrait",
+  icons: [
+    { src: generateIcon(192), sizes: "192x192", type: "image/png", purpose: "any maskable" },
+    { src: generateIcon(512), sizes: "512x512", type: "image/png", purpose: "any maskable" }
+  ]
+};
+
+function generateIcon(size) {
+  const canvas = document.createElement('canvas');
+  canvas.width = size; canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  // Background
+  ctx.fillStyle = '#D85A30';
+  ctx.beginPath();
+  ctx.roundRect(0, 0, size, size, size * 0.22);
+  ctx.fill();
+  // Decorative circles
+  ctx.fillStyle = 'rgba(255,255,255,0.08)';
+  ctx.beginPath(); ctx.arc(size * 0.85, size * 0.15, size * 0.28, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(size * 0.15, size * 0.85, size * 0.18, 0, Math.PI * 2); ctx.fill();
+  // Emoji 🔥
+  ctx.font = `${size * 0.52}px serif`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('🔥', size / 2, size / 2);
+  return canvas.toDataURL('image/png');
+}
+
+// Inject manifest as blob URL
+const manifestBlob = new Blob([JSON.stringify(MANIFEST)], {type: 'application/json'});
+const manifestURL = URL.createObjectURL(manifestBlob);
+document.getElementById('manifest-link').href = manifestURL;
+
+// ── SERVICE WORKER (inline via blob) ─────────────────────────────────────────
+const SW_CODE = `
+const CACHE = 'treino30-v1';
+const FONTS = [
+  'https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=DM+Serif+Display&display=swap'
+];
+
+self.addEventListener('install', e => {
+  e.waitUntil(
+    caches.open(CACHE).then(c => c.addAll(FONTS).catch(() => {}))
+  );
+  self.skipWaiting();
+});
+
+self.addEventListener('activate', e => {
+  e.waitUntil(caches.keys().then(keys =>
+    Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))
+  ));
+  self.clients.claim();
+});
+
+self.addEventListener('fetch', e => {
+  const url = e.request.url;
+  // Cache-first for fonts
+  if (url.includes('fonts.goog') || url.includes('fonts.gstat')) {
+    e.respondWith(
+      caches.match(e.request).then(r => r || fetch(e.request).then(res => {
+        const clone = res.clone();
+        caches.open(CACHE).then(c => c.put(e.request, clone));
+        return res;
+      }).catch(() => new Response('', {status: 503})))
+    );
+    return;
+  }
+  // Network-first for everything else
+  e.respondWith(
+    fetch(e.request).catch(() => caches.match(e.request))
+  );
+});
+`;
+
+if ('serviceWorker' in navigator) {
+  const swBlob = new Blob([SW_CODE], {type: 'application/javascript'});
+  const swURL = URL.createObjectURL(swBlob);
+  navigator.serviceWorker.register(swURL, {scope: './'}).catch(() => {});
+}
+
+// ── INSTALL PROMPT (Android / Chrome) ────────────────────────────────────────
+let deferredPrompt = null;
+const banner = document.getElementById('install-banner');
+const installBtn = document.getElementById('install-btn');
+const closeBtn = document.getElementById('install-close');
+
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  // Show banner after short delay (feels less pushy)
+  setTimeout(() => {
+    if (!localStorage.getItem('pwa-dismissed')) banner.classList.add('show');
+  }, 3000);
+});
+
+installBtn.addEventListener('click', async () => {
+  banner.classList.remove('show');
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    const { outcome } = await deferredPrompt.userChoice;
+    if (outcome === 'accepted') toast('App instalado! 🎉 Abra pela tela inicial');
+    deferredPrompt = null;
+  }
+});
+
+closeBtn.addEventListener('click', () => {
+  banner.classList.remove('show');
+  localStorage.setItem('pwa-dismissed', '1');
+});
+
+window.addEventListener('appinstalled', () => {
+  banner.classList.remove('show');
+  toast('App instalado com sucesso! 🎉');
+});
+
+// ── iOS INSTALL HINT ──────────────────────────────────────────────────────────
+const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+const isStandalone = window.navigator.standalone || window.matchMedia('(display-mode: standalone)').matches;
+const iosHint = document.getElementById('ios-hint');
+
+if (isIOS && !isStandalone && !localStorage.getItem('ios-hint-dismissed')) {
+  setTimeout(() => iosHint.classList.add('show'), 4000);
+}
+document.getElementById('ios-hint-close').addEventListener('click', () => {
+  iosHint.classList.remove('show');
+  localStorage.setItem('ios-hint-dismissed', '1');
+});
+
+// ── OFFLINE INDICATOR ─────────────────────────────────────────────────────────
+function updateOnlineStatus() {
+  const bar = document.getElementById('offline-bar');
+  if (!navigator.onLine) {
+    bar.classList.add('show');
+    document.body.classList.add('offline-mode');
+  } else {
+    bar.classList.remove('show');
+    document.body.classList.remove('offline-mode');
+  }
+}
+window.addEventListener('online', updateOnlineStatus);
+window.addEventListener('offline', updateOnlineStatus);
+updateOnlineStatus();
+
+// ── APP DATA ──────────────────────────────────────────────────────────────────
+const DATA = [
+  // SEMANA 1 - ADAPTAÇÃO
+  {w:1,day:1,wd:"Segunda",title:"Cardio suave + ativação",badge:"Cardio",bc:"#FAECE7",bt:"#D85A30",focus:"Acordar o corpo sem impacto. Ótimo para quem está começando ou voltando a treinar. Foco na queima de gordura leve e na circulação.",videos:[{ch:"Carol Borba",name:"Treino sem impacto pra emagrecer — Projeto Verão",url:"https://www.youtube.com/watch?v=07xYiMW_sJw",dur:"~30 min"}]},
+  {w:1,day:2,wd:"Terça",title:"Pernas e glúteos — iniciante",badge:"Inferiores",bc:"#E1F5EE",bt:"#0F6E56",focus:"Fortalecer pernas e glúteos do zero. Movimentos básicos que já trazem resultado desde o primeiro dia. Sinta cada músculo trabalhar.",videos:[{ch:"Olena Starodubets",name:"Coxas e glúteos — Treino iniciantes (Start)",url:"https://www.youtube.com/watch?v=4XU5XzvDbw0",dur:"~30 min"}]},
+  {w:1,day:3,wd:"Quarta",title:"Abdômen e core feminino",badge:"Abdômen",bc:"#E6F1FB",bt:"#185FA5",focus:"Core leve e eficiente. Trabalha o abdômen sem pressa, com foco em cintura e barriga baixa. Respire fundo em cada exercício.",videos:[{ch:"Olena Starodubets",name:"Abdômen e braços — Start iniciantes Treino 2",url:"https://www.youtube.com/watch?v=6w3B1SmSe3c",dur:"~25 min"}]},
+  {w:1,day:4,wd:"Quinta",title:"Caminhada indoor",badge:"Cardio leve",bc:"#EAF3DE",bt:"#3B6D11",focus:"Queima de gordura constante em ritmo confortável. Ótimo para dias em que as pernas estão cansadas mas você quer manter o movimento.",videos:[{ch:"Carol Borba",name:"Caminhada em casa para emagrecer",url:"https://www.youtube.com/watch?v=y1_DYKGLyhY",dur:"~30 min"}]},
+  {w:1,day:5,wd:"Sexta",title:"Full body — estilo Pamela",badge:"Full Body",bc:"#FAEEDA",bt:"#854F0B",focus:"Treino completo sem fala — só música e movimentos. Estilo minimalista, máximo resultado. Perfeito para sexta!",videos:[{ch:"Pamela Reif",name:"15 min Full Body Beginner Friendly",url:"https://www.youtube.com/watch?v=F8v9SA4Ptu4",dur:"15 min"}]},
+  {w:1,day:6,wd:"Sábado",title:"Alongamento e descanso ativo",badge:"Descanso ativo",bc:"#FBEAF0",bt:"#993556",focus:"Soltar o corpo, ganhar flexibilidade e se preparar para a semana seguinte. Não pule esse dia — ele faz toda a diferença.",videos:[{ch:"Carol Borba",name:"Alongamento básico para todo dia",url:"https://www.youtube.com/watch?v=ZiHpXSqsM-o",dur:"~20 min"}]},
+  {w:1,day:7,wd:"Domingo",title:"Descanso total 💛",badge:"Descanso",bc:"#F1EFE8",bt:"#5F5E5A",focus:"Seu corpo constrói músculo e queima gordura enquanto descansa. Domingo é sagrado — descanse sem culpa!",videos:[],rest:true},
+  // SEMANA 2 - ACELERAÇÃO
+  {w:2,day:8,wd:"Segunda",title:"TABATA — queima gordura",badge:"TABATA 🔥",bc:"#FAECE7",bt:"#D85A30",focus:"Primeiro TABATA do desafio! Intervalos curtos e intensos que aceleram o metabolismo por horas. Você consegue — vai com tudo!",videos:[{ch:"Carol Borba",name:"TABATA completo — secar gorduras e definir pernas",url:"https://www.youtube.com/watch?v=bGJbaduTl20",dur:"~30 min"}]},
+  {w:2,day:9,wd:"Terça",title:"Glúteos — arredondar e levantar",badge:"Inferiores",bc:"#E1F5EE",bt:"#0F6E56",focus:"Treino focado pra dar forma e volume nos glúteos. Prepare-se para sentir queimar nas partes certas — é sinal que está funcionando!",videos:[{ch:"Olena Starodubets",name:"Treino perfeito para glúteos redondos — 30 min",url:"https://www.youtube.com/watch?v=hT67C50efUI",dur:"30 min"}]},
+  {w:2,day:10,wd:"Quarta",title:"Cardio direto — queima intensa",badge:"Cardio",bc:"#FAECE7",bt:"#D85A30",focus:"Cardio sem coreografias complicadas. Foco total na queima calórica. Cada minuto conta!",videos:[{ch:"Carol Borba",name:"Melhor treino para perder peso em pouco tempo",url:"https://www.youtube.com/watch?v=nkH5gj7p010",dur:"~30 min"}]},
+  {w:2,day:11,wd:"Quinta",title:"Cintura fina + abdômen",badge:"Abdômen",bc:"#E6F1FB",bt:"#185FA5",focus:"Exercícios específicos pra afinar a cintura e trabalhar o abdômen profundo — aquele que realmente muda o shape.",videos:[{ch:"Olena Starodubets",name:"Afinar cintura — abdominais em casa (GF4 Treino 24)",url:"https://www.youtube.com/watch?v=wqPnXvpmeSg",dur:"~25 min"}]},
+  {w:2,day:12,wd:"Sexta",title:"Full body no chão — sem saltar",badge:"Full Body",bc:"#FAEEDA",bt:"#854F0B",focus:"Full body low impact — tudo no chão, sem pular. Ótimo para fortalecer sem sobrecarregar articulações.",videos:[{ch:"Pamela Reif",name:"15 min Slow Strength — Full Body no chão",url:"https://www.youtube.com/watch?v=60tyjz_EHjU",dur:"15 min"}]},
+  {w:2,day:13,wd:"Sábado",title:"Cardio + pernas — dobradinha 💥",badge:"Cardio + Inferiores",bc:"#E1F5EE",bt:"#0F6E56",focus:"Combinação poderosa: cardio para queimar + inferiores para modelar. Um dos dias mais completos do cronograma!",videos:[{ch:"Carol Borba",name:"Queimar gordura 2x mais em casa",url:"https://www.youtube.com/watch?v=el_rFb5DvsY",dur:"~25 min"},{ch:"Carol Borba",name:"Treino completo pernas e glúteos em casa",url:"https://www.youtube.com/watch?v=XrUTo7iLphE",dur:"~20 min"}]},
+  {w:2,day:14,wd:"Domingo",title:"Descanso + meça a cintura 📏",badge:"Descanso",bc:"#F1EFE8",bt:"#5F5E5A",focus:"Tire a medida da cintura hoje e compare com o dia 1! Celebre cada milímetro. Você está indo muito bem.",videos:[],rest:true},
+  // SEMANA 3 - DEFINIÇÃO
+  {w:3,day:15,wd:"Segunda",title:"TABATA — core e barriga",badge:"TABATA 🔥",bc:"#FAECE7",bt:"#D85A30",focus:"TABATA específico pra barriga e core. Queima de gordura + metabolismo acelerado. Você já sabe o que fazer — vai!",videos:[{ch:"Olena Starodubets",name:"Cardio e abdominais — queima gordura e tonifica",url:"https://www.youtube.com/watch?v=JkVWvEFzzXs",dur:"~30 min"}]},
+  {w:3,day:16,wd:"Terça",title:"Pernas pesadas + glúteos",badge:"Inferiores",bc:"#E1F5EE",bt:"#0F6E56",focus:"Treino mais pesado pra pernas e glúteos — você já tem base pra isso! Vai aumentar e levantar.",videos:[{ch:"Olena Starodubets",name:"Treino pesado glúteos e pernas — aumenta e levanta (GF4)",url:"https://www.youtube.com/watch?v=wUI-PMObKyI",dur:"~35 min"}]},
+  {w:3,day:17,wd:"Quarta",title:"Cardio intenso — máxima queima",badge:"Cardio",bc:"#FAECE7",bt:"#D85A30",focus:"15 minutos que valem mais que 1h de caminhada. Esse aqui vai fazer você suar pra valer — e é rápido!",videos:[{ch:"Carol Borba",name:"15 min que queimam mais que 1h de caminhada",url:"https://www.youtube.com/watch?v=o36fhR9p3mg",dur:"15 min"}]},
+  {w:3,day:18,wd:"Quinta",title:"Abdômen — barriga lisa",badge:"Abdômen",bc:"#E6F1FB",bt:"#185FA5",focus:"Série específica de abdominais focada em barriga lisa e cintura definida. Um dos favoritos do cronograma!",videos:[{ch:"Olena Starodubets",name:"Treino de abdominais — barriga lisa e cintura fina",url:"https://www.youtube.com/watch?v=g_9Jy6cHwRo",dur:"~20 min"}]},
+  {w:3,day:19,wd:"Sexta",title:"HIIT Full Body — estilo Pamela",badge:"HIIT",bc:"#FAEEDA",bt:"#854F0B",focus:"HIIT poderoso sem fala, só músicas e movimentos. Queima máxima em 15 minutos. Metabolismo ligado o dia todo.",videos:[{ch:"Pamela Reif",name:"15 min Full Body HIIT — sem equipamento",url:"https://www.youtube.com/watch?v=1skBf6h2ksI",dur:"15 min"}]},
+  {w:3,day:20,wd:"Sábado",title:"Full body completo + cardio",badge:"Full Body",bc:"#FAEEDA",bt:"#854F0B",focus:"Sábado intenso! Full body que trabalha o corpo todo + cardio pra fechar a semana com chave de ouro.",videos:[{ch:"Carol Borba",name:"Treino sem impacto corpo todo + alongamento",url:"https://www.youtube.com/watch?v=thjG0xd-vCw",dur:"~35 min"}]},
+  {w:3,day:21,wd:"Domingo",title:"Alongamento profundo 🌿",badge:"Descanso ativo",bc:"#FBEAF0",bt:"#993556",focus:"Domingo de descanso ativo! Alongamento gostoso pra soltar tudo e se preparar pra semana final. Você merece.",videos:[{ch:"Carol Borba",name:"Alongamento 15 min — corpo todo",url:"https://www.youtube.com/watch?v=o0cyRDLV7tg",dur:"15 min"}]},
+  // SEMANA 4 - QUEIMA MÁXIMA
+  {w:4,day:22,wd:"Segunda",title:"TABATA máximo — queima total",badge:"TABATA 🔥",bc:"#FAECE7",bt:"#D85A30",focus:"Última semana! Dê tudo que tem. TABATA intenso pra queimar gordura e definir o corpo de vez. Vai ser incrível!",videos:[{ch:"Carol Borba",name:"Como perder peso rápido sem sair de casa — 18 min",url:"https://www.youtube.com/watch?v=lvNFTlFpF3o",dur:"18 min"}]},
+  {w:4,day:23,wd:"Terça",title:"Pernas e glúteos — treino final",badge:"Inferiores",bc:"#E1F5EE",bt:"#0F6E56",focus:"Treino poderoso de inferiores pra finalizar o mês. Pernas e glúteos merecem esse presente!",videos:[{ch:"Carol Borba",name:"Treino para pernas e glúteos sem agachar",url:"https://www.youtube.com/watch?v=XFtN6CxGln4",dur:"~30 min"}]},
+  {w:4,day:24,wd:"Quarta",title:"Cintura + abdômen avançado",badge:"Abdômen",bc:"#E6F1FB",bt:"#185FA5",focus:"Treino de abdômen e cintura pra afinar a semana 4. Você está muito mais forte do que no dia 1!",videos:[{ch:"Olena Starodubets",name:"Afinar cintura, tonificar braços e queimar gordura — Start treino 9",url:"https://www.youtube.com/watch?v=b_XiQspDU_o",dur:"~30 min"}]},
+  {w:4,day:25,wd:"Quinta",title:"Caminhada + cardio intenso",badge:"Cardio",bc:"#FAECE7",bt:"#D85A30",focus:"Cardio direto ao ponto. Tudo que você aprendeu esse mês em 1 treino. Você chegou longe!",videos:[{ch:"Carol Borba",name:"Caminhada em casa para emagrecer",url:"https://www.youtube.com/watch?v=y1_DYKGLyhY",dur:"~30 min"}]},
+  {w:4,day:26,wd:"Sexta",title:"Full body intenso — Pamela",badge:"Full Body",bc:"#FAEEDA",bt:"#854F0B",focus:"Full body intenso da Pamela — penúltimo dia de semana! Movimentos limpos, resultado de sobra.",videos:[{ch:"Pamela Reif",name:"20 min Full Body — versão intensa sem equipamento",url:"https://www.youtube.com/watch?v=Y2eOW7XYWxc",dur:"20 min"}]},
+  {w:4,day:27,wd:"Sábado",title:"DESAFIO DO DIA 27 🔥",badge:"Full Body + Abs",bc:"#FAECE7",bt:"#D85A30",focus:"Combinação poderosa: full body completo + abdômen da Olena pra fechar o sábado com tudo! Vai valendo.",videos:[{ch:"Olena Starodubets",name:"Treino completo — braços, abdômen e cardio (Pluma)",url:"https://www.youtube.com/watch?v=11Y6ulvt46w",dur:"~30 min"},{ch:"Olena Starodubets",name:"Treino rápido poderoso de abdômen — 10 min",url:"https://www.youtube.com/watch?v=xBwWyv1wn00",dur:"10 min"}]},
+  {w:4,day:28,wd:"Domingo",title:"Dia 28 — VOCÊ CHEGOU! 🏆",badge:"Celebração",bc:"#FAEEDA",bt:"#854F0B",focus:"Tire sua foto final, meça a cintura, celebre CADA resultado. Você fez 28 dias — isso é incrível! ✨",videos:[],rest:true,finish:true}
+];
+
+const WEEK_INFO = {
+  1:{emoji:"🌱",label:"Semana 1",sub:"Adaptação"},
+  2:{emoji:"🔥",label:"Semana 2",sub:"Aceleração"},
+  3:{emoji:"⚡",label:"Semana 3",sub:"Definição"},
+  4:{emoji:"🏆",label:"Semana 4",sub:"Queima Máxima"}
+};
+
+const CHECKLIST = [
+  "Tirei minha foto no dia 1 📸",
+  "Medi minha cintura no início 📏",
+  "Completei a semana 1 sem pular 🌱",
+  "Completei a semana 2 🔥",
+  "Medi a cintura na semana 2",
+  "Completei a semana 3 ⚡",
+  "Senti evolução no condicionamento",
+  "Completei a semana 4 🏆",
+  "Tirei minha foto final 📸",
+  "Estou orgulhosa de mim mesma 💛"
+];
+
+let state = {
+  done: [],
+  checklist: [],
+  measures: {},
+  currentWeek: 1
+};
+
+function load() {
+  try { const s = localStorage.getItem('treino30'); if (s) state = JSON.parse(s); } catch(e) {}
+}
+function save() {
+  try { localStorage.setItem('treino30', JSON.stringify(state)); } catch(e) {}
+}
+
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+function goPage(name, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('pg-' + name).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  if (name === 'cronograma') renderDays(state.currentWeek);
+  if (name === 'checklist') renderChecklist();
+  if (name === 'home') renderHome();
+  window.scrollTo(0, 0);
+}
+
+function goToNextDay() {
+  const next = DATA.find(d => !state.done.includes(d.day));
+  if (!next) { toast('Você completou todos os treinos! 🏆'); return; }
+  state.currentWeek = next.w;
+  goPage('cronograma', document.querySelectorAll('.nav-item')[1]);
+  setTimeout(() => {
+    const el = document.getElementById('day-' + next.day);
+    if (el) { el.scrollIntoView({behavior:'smooth', block:'center'}); toggleDay(next.day, true); }
+  }, 150);
+}
+
+function renderHome() {
+  const done = state.done.length;
+  const total = DATA.filter(d => !d.rest || d.finish).length;
+  document.getElementById('stat-done').textContent = done;
+  document.getElementById('stat-left').textContent = Math.max(0, total - done);
+  let streak = 0;
+  for (let i = DATA.length - 1; i >= 0; i--) {
+    if (state.done.includes(DATA[i].day)) streak++; else break;
+  }
+  document.getElementById('stat-streak').textContent = streak;
+  const pct = Math.round((done / 28) * 100);
+  document.getElementById('prog-fill').style.width = pct + '%';
+  document.getElementById('prog-text').textContent = done + ' de 28 dias';
+  const next = DATA.find(d => !state.done.includes(d.day));
+  if (next) {
+    document.getElementById('hero-day').textContent = 'Dia ' + next.day;
+    document.getElementById('hero-title').textContent = next.title;
+  } else {
+    document.getElementById('hero-day').textContent = '🏆';
+    document.getElementById('hero-title').textContent = 'Desafio completo!';
+    document.getElementById('hero-btn').textContent = 'Ver resultados ✨';
+  }
+  const d = new Date();
+  const dias = ['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+  const meses = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+  document.getElementById('home-date').textContent = dias[d.getDay()] + ', ' + d.getDate() + ' de ' + meses[d.getMonth()];
+  renderWeekPills('week-pills', true);
+}
+
+function renderWeekPills(containerId, clickable) {
+  const el = document.getElementById(containerId);
+  el.innerHTML = '';
+  [1,2,3,4].forEach(w => {
+    const wi = WEEK_INFO[w];
+    const weekDone = DATA.filter(d => d.w === w && !d.rest).every(d => state.done.includes(d.day));
+    const pill = document.createElement('div');
+    pill.className = 'week-pill' + (state.currentWeek === w ? ' active' : '') + (weekDone ? ' done' : '');
+    pill.textContent = wi.emoji + ' ' + wi.sub;
+    pill.onclick = () => {
+      state.currentWeek = w;
+      if (containerId === 'week-pills-2') renderDays(w);
+      else { goPage('cronograma', document.querySelectorAll('.nav-item')[1]); renderDays(w); }
+      document.querySelectorAll('#' + containerId + ' .week-pill').forEach((p, i) => {
+        p.classList.toggle('active', i + 1 === w);
+      });
+      if (containerId === 'week-pills') {
+        document.querySelectorAll('#week-pills-2 .week-pill').forEach((p, i) => p.classList.toggle('active', i + 1 === w));
+      }
+    };
+    el.appendChild(pill);
+  });
+}
+
+function renderDays(w) {
+  renderWeekPills('week-pills-2', true);
+  document.querySelectorAll('#week-pills-2 .week-pill').forEach((p, i) => p.classList.toggle('active', i + 1 === w));
+  const list = document.getElementById('days-list');
+  list.innerHTML = '';
+  const wi = WEEK_INFO[w];
+  const hdr = document.createElement('div');
+  hdr.style = 'margin-bottom:12px';
+  hdr.innerHTML = '<span class="week-badge" style="background:' + (w===1?'#FAECE7':w===2?'#E1F5EE':w===3?'#E6F1FB':'#FAEEDA') + ';color:' + (w===1?'#D85A30':w===2?'#0F6E56':w===3?'#185FA5':'#854F0B') + '">' + wi.emoji + ' ' + wi.label + ' — ' + wi.sub + '</span>';
+  list.appendChild(hdr);
+  DATA.filter(d => d.w === w).forEach(d => {
+    const isDone = state.done.includes(d.day);
+    const card = document.createElement('div');
+    card.className = 'day-row' + (isDone ? ' completed' : '');
+    card.id = 'day-' + d.day;
+    const videoHtml = d.rest
+      ? '<div class="rest-box">🛌 ' + (d.finish ? 'Você chegou! Tire sua foto final e meça a cintura. Celebre cada resultado! 🏆' : 'Descanse bem. O corpo cresce e emagrece durante o descanso!') + '</div>'
+      : d.videos.map(v => `<a class="video-card" href="${v.url}" target="_blank" rel="noopener"><div class="video-icon">▶️</div><div class="video-text"><div class="video-channel">${v.ch}</div><div class="video-title">${v.name}</div></div><div class="video-dur">${v.dur}</div></a>`).join('');
+    const btnHtml = d.rest ? '' : `<button class="done-btn ${isDone?'unmark':'mark'}" onclick="toggleDone(${d.day},event)">${isDone?'✓ Treino feito! Desmarcar':'Marcar como feito ✓'}</button>`;
+    card.innerHTML = `<div class="day-top" onclick="toggleDay(${d.day})">
+      <div class="day-num-badge" style="background:${d.bc};color:${d.bt}">${d.day}</div>
+      <div class="day-info">
+        <div class="day-weekday">${d.wd}</div>
+        <div class="day-name">${d.title}</div>
+      </div>
+      <div class="day-right">
+        ${!d.rest ? `<div class="check-circle ${isDone?'done':''}" onclick="toggleDone(${d.day},event)">${isDone?'✓':''}</div>` : ''}
+        <div class="chevron" id="chv-${d.day}">›</div>
+      </div>
+    </div>
+    <div class="day-body" id="body-${d.day}">
+      <div class="day-focus-text">${d.focus}</div>
+      <span style="display:inline-block;font-size:11px;padding:3px 10px;border-radius:20px;background:${d.bc};color:${d.bt};font-weight:500;margin-bottom:10px">${d.badge}</span>
+      ${videoHtml}
+      ${btnHtml}
+    </div>`;
+    list.appendChild(card);
+  });
+}
+
+function toggleDay(dayNum, forceOpen) {
+  const body = document.getElementById('body-' + dayNum);
+  const chv = document.getElementById('chv-' + dayNum);
+  const isOpen = body.classList.contains('open');
+  if (forceOpen || !isOpen) {
+    body.classList.add('open');
+    chv.style.transform = 'rotate(90deg)';
+  } else {
+    body.classList.remove('open');
+    chv.style.transform = '';
+  }
+}
+
+function toggleDone(dayNum, e) {
+  if (e) e.stopPropagation();
+  const idx = state.done.indexOf(dayNum);
+  if (idx >= 0) {
+    state.done.splice(idx, 1);
+    toast('Desmarcado — sem problema!');
+  } else {
+    state.done.push(dayNum);
+    toast('Treino concluído! 💪 Ótimo trabalho!');
+  }
+  save();
+  const w = DATA.find(d => d.day === dayNum)?.w || state.currentWeek;
+  renderDays(w);
+  renderHome();
+}
+
+function renderChecklist() {
+  const el = document.getElementById('checklist-items');
+  el.innerHTML = '';
+  CHECKLIST.forEach((item, i) => {
+    const done = state.checklist.includes(i);
+    const row = document.createElement('div');
+    row.className = 'chk-row' + (done ? ' done' : '');
+    row.innerHTML = `<div class="chk-box">${done ? '✓' : ''}</div><div class="chk-text">${item}</div>`;
+    row.onclick = () => {
+      const idx = state.checklist.indexOf(i);
+      if (idx >= 0) state.checklist.splice(idx, 1); else state.checklist.push(i);
+      save();
+      renderChecklist();
+      toast(idx < 0 ? 'Conquista marcada! 🎉' : 'Desmarcado');
+    };
+    el.appendChild(row);
+  });
+  const m = state.measures;
+  if (m.cinStart) document.getElementById('cin-start').value = m.cinStart;
+  if (m.cinNow) document.getElementById('cin-now').value = m.cinNow;
+  if (m.quadStart) document.getElementById('quad-start').value = m.quadStart;
+  if (m.quadNow) document.getElementById('quad-now').value = m.quadNow;
+  updateCinDiff();
+}
+
+function updateCinDiff() {
+  const s = parseFloat(document.getElementById('cin-start').value);
+  const n = parseFloat(document.getElementById('cin-now').value);
+  const el = document.getElementById('cin-diff');
+  if (s && n && s !== n) {
+    const d = s - n;
+    el.innerHTML = `<span class="diff-badge ${d>0?'better':'same'}">${d>0?'-'+d.toFixed(1)+' cm ✨':'+'+Math.abs(d).toFixed(1)+' cm'}</span>`;
+  } else { el.innerHTML = ''; }
+}
+
+function saveMeasures() {
+  state.measures = {
+    cinStart: document.getElementById('cin-start').value,
+    cinNow: document.getElementById('cin-now').value,
+    quadStart: document.getElementById('quad-start').value,
+    quadNow: document.getElementById('quad-now').value
+  };
+  save();
+  updateCinDiff();
+  toast('Medidas salvas! 📏');
+}
+
+document.getElementById('cin-now').addEventListener('input', updateCinDiff);
+document.getElementById('cin-start').addEventListener('input', updateCinDiff);
+
+load();
+renderHome();
+renderWeekPills('week-pills-2', true);
+</script>
+</body>
+</html>
